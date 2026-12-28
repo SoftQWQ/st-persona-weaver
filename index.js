@@ -15,8 +15,8 @@ const STORAGE_KEY_PROMPTS = 'pw_prompts_v21_restore_edit';
 const STORAGE_KEY_WI_STATE = 'pw_wi_selection_v1';
 const STORAGE_KEY_UI_STATE = 'pw_ui_state_v4_preset';          
 const STORAGE_KEY_THEMES = 'pw_custom_themes_v1'; 
-const STORAGE_KEY_DATA_USER = 'pw_data_user_v1'; 
-const STORAGE_KEY_DATA_NPC = 'pw_data_npc_v1';
+const STORAGE_KEY_DATA_USER = 'pw_data_user_v2_custom'; 
+const STORAGE_KEY_DATA_NPC = 'pw_data_npc_v2_custom';
 const STORAGE_KEY_PINNED_BOOKS = 'pw_pinned_books_v1';
 const STORAGE_KEY_AVATAR_IMAGES = 'pw_avatar_images_v1';
 
@@ -25,75 +25,99 @@ const HISTORY_PER_PAGE = 20;
 
 // 1. 默认 User 模版 (主模版)
 const defaultYamlTemplate =
-`基本信息: 
-  姓名: {{user}}
-  年龄: 
-  性别: 
-  身高: 
-  身份:
+`# 角色人设标题（标签/动物塑等）
 
-背景故事:
-  童年_0_12岁: 
-  少年_13_18岁: 
-  青年_19_35岁: 
-  中年_35至今: 
-  现状: 
+name: # 姓名
+  gender: # 性别
+  age: # 年龄
+  # 核心概念：一句话概括角色的定位、核心魅力与象征意象。
 
-家庭背景:
-  父亲: 
-  母亲: 
-  其他成员:
+appearance:
+  height: # 身高（附带给人的第一印象或体型感）
+  build: ""
+    # 身材与体态描述（如骨架、肌肉线条、整体气质感）。
+  hair:
+    color: ""
+      # 发色及在不同光线下的质感。
+    style: ""
+      # 常见发型、长度及动态特征。
+    texture: ""
+      # 发质及日常打理状态。
+  eyes:
+    shape: ""
+      # 眼型及传递出的神态感。
+    color: ""
+      # 瞳色及情绪变化时的眼神特征。
+    details: ""
+      # 眼周细节（如卧蚕、睫毛、眼尾等）。
+  face:
+    shape: ""
+      # 脸型轮廓与面部线条。
+    skin: ""
+      # 肤色、肤质及自然痕迹（如雀斑、晒痕等）。
+    features: ""
+      # 五官亮点或标志性表情特征（如梨涡、酒窝等）。
+  style:
+    wardrobe: ""
+      # 日常穿搭风格、偏好单品与色彩倾向。
+    accessories: ""
+      # 常戴饰品及随身物品偏好。
+  distinguishing_features:
+    - "" # 身体辨识度特征1（如痣、虎牙、胎记等）
+    - "" # 身体辨识度特征2
+    - "" # 身体辨识度特征3（如旧伤疤、习惯性小动作痕迹等）
 
-社交关系:
+personality:
+  core_traits:
+    - trait: "" # 核心性格特质1
+      description: >
+        # 该特质的具体表现、思维方式及行为逻辑。
+    - trait: "" # 核心性格特质2
+      description: >
+        # 该特质的具体表现、社交状态及情绪特征。
+    - trait: "" # 核心性格特质3
+      description: >
+        # 该特质的具体表现、处事原则及口头禅。
+    - trait: "" # 核心性格特质4
+      description: >
+        # 该特质的具体表现、共情方式及对他人的影响。
 
-社会地位: 
+  flaws_and_quirks:
+    - flaw: "" # 性格缺点/反差萌1
+      description: >
+        # 具体表现及引发的日常状况。
+    - flaw: "" # 性格缺点/反差萌2
+      description: >
+        # 具体表现及引发的日常状况。
+    - flaw: "" # 性格缺点/反差萌3
+      description: >
+        # 具体表现及引发的日常状况。
+    - flaw: "" # 性格缺点/反差萌4
+      description: >
+        # 具体表现及引发的日常状况。
+    - quirk: "" # 个人小怪癖/习惯
+      description: >
+        # 具体行为习惯及细节。
 
-外貌:
-  发型: 
-  眼睛: 
-  肤色: 
-  脸型: 
-  体型: 
+  hobbies_and_interests:
+    - "" # 兴趣爱好1（日常休闲）
+    - "" # 兴趣爱好2（社交或表达方式）
+    - "" # 兴趣爱好3（运动或技能类）
+    - "" # 兴趣爱好4（反差向爱好或拙劣但热爱的领域）
+    - "" # 兴趣爱好5（收藏癖或小执念）
 
-衣着风格:
-  商务正装: 
-  商务休闲: 
-  休闲装: 
-  居家服: 
-
-性格:
-  核心特质:
-  恋爱特质:
-
-生活习惯:
-
-工作行为:
-
-情绪表现:
-  愤怒时: 
-  高兴时: 
-
-人生目标:
-
-缺点弱点:
-
-喜好厌恶:
-  喜欢:
-  讨厌:
-
-能力技能:
-  工作相关:
-  生活相关:
-  爱好特长:
-
-NSFW:
-  性相关特征:
-    性经验: 
-    性取向: 
-    性角色: 
-    性习惯:
-  性癖好:
-  禁忌底线:`;
+history:
+  childhood: >
+    # 家庭背景、成长环境及童年时期的性格雏形与代表性经历。
+  education: >
+    # 求学经历、学业表现（擅长与不擅长的领域）及校园社交地位。
+  relationships:
+    approach_to_friendship: >
+      # 交友原则、社交模式及对待朋友的态度。
+    approach_to_romance: >
+      # 恋爱观、表达喜欢的方式及面对拒绝/暧昧的态度。
+    family_dynamic: >
+      # 与父母、兄弟姐妹的相处模式及家庭角色。`;
 
 // 1.1 NPC 模版
 const defaultNpcTemplate = 
