@@ -25,10 +25,9 @@ const HISTORY_PER_PAGE = 20;
 
 // 1. 默认 User 模版 (主模版)
 const defaultYamlTemplate =
-const defaultYamlTemplate =
 `基本信息:
   姓名: ""
-  昵称: []
+  别名: []
   性别: ""
   年龄: ""
   身份与职业: ""
@@ -72,47 +71,7 @@ const defaultYamlTemplate =
   人际关系:
     交友态度: ""
     恋爱态度: ""
-    家庭关系: "";
-
-// 1.1 NPC 模版
-const defaultNpcTemplate = 
-`基本信息:
-  姓名: 
-  年龄: 
-  性别: 
-  身高: 
-  身份: 
-
-家庭背景:
-  出身:
-  成员:
-
-外貌特征:
-  发型: 
-  眼睛: 
-  体型: 
-  衣着风格: 
-
-性格特质:
-  核心性格:
-  说话风格:
-  行为模式:
-
-背景故事:
-  过往经历: 
-  当前目标: 
-
-人际关系:
-  与主角关系: 
-  与其他角色关系: 
-
-喜好厌恶:
-  喜欢:
-  讨厌:
-
-NSFW:
-  性相关特征:
-  性癖好:`;
+    家庭关系: ""`;
 
 // 2. User 模版生成专用 Prompt
 const defaultTemplateGenPrompt = 
